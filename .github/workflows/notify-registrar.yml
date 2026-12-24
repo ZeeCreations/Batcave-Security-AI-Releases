@@ -1,0 +1,16 @@
+# A public release tells the central Registrar at once (Zee Dec 21 2026: push, no polling).
+# The Registrar runs once for that release and acknowledges it in
+# https://github.com/ZeeCreations/shared-workflows/tree/registry/acks/batcave-security-ai
+name: Notify the Registrar
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  notify:
+    uses: ZeeCreations/shared-workflows/.github/workflows/notify-registrar.yml@main
+    with:
+      app: batcave-security-ai
+      tag: ${{ github.event.release.tag_name }}
+    secrets: inherit
